@@ -10,7 +10,6 @@ import {
   getMonthlySummaries,
   getCategorySummaries,
   getTopCategory,
-  exportToCSV,
 } from '@/lib/utils';
 import { CATEGORY_ICONS } from '@/lib/types';
 import SummaryCard from '@/components/SummaryCard';
@@ -18,6 +17,7 @@ import DonutChart from '@/components/DonutChart';
 import BarChart from '@/components/BarChart';
 import ExpenseList from '@/components/ExpenseList';
 import DeleteModal from '@/components/DeleteModal';
+import ExportHub from '@/components/ExportHub';
 
 export default function DashboardPage() {
   const { expenses, isLoaded, deleteExpense } = useExpenses();
@@ -67,23 +67,12 @@ export default function DashboardPage() {
           <h1 className="text-2xl font-bold text-slate-900">Dashboard</h1>
           <p className="text-slate-500 text-sm mt-0.5">Your financial overview at a glance</p>
         </div>
-        <div className="flex gap-2">
-          <button
-            onClick={() => exportToCSV(expenses)}
-            className="btn-secondary text-sm flex items-center gap-2"
-          >
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-            </svg>
-            Export CSV
-          </button>
-          <Link href="/expenses/new" className="btn-primary text-sm flex items-center gap-2">
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
-            </svg>
-            Add Expense
-          </Link>
-        </div>
+        <Link href="/expenses/new" className="btn-primary text-sm flex items-center gap-2">
+          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          Add Expense
+        </Link>
       </div>
 
       {/* Summary Cards */}
@@ -187,6 +176,11 @@ export default function DashboardPage() {
         onConfirm={handleDeleteConfirm}
         description={deleteTarget?.description ?? ''}
       />
+
+      {/* Export Hub Section */}
+      <div className="mt-12 pt-8 border-t border-slate-200">
+        <ExportHub expenses={expenses} />
+      </div>
     </div>
   );
 }
