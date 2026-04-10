@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -E \"\\\\.\\(tsx?|json\\)$\")",
+      "Bash(git checkout:*)",
+      "Bash(npm run:*)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(npm install:*)",
+      "Bash(ls -lh ~/Downloads/expenses-*.json)",
+      "Bash(ls -lh ~/Downloads/expenses-*.xlsx)",
+      "Bash(ls -lh ~/Downloads/expenses-*.tsv)",
+      "Bash(ls -lh ~/Downloads/expenses-*.csv)",
+      "Bash(head -3 ~/Downloads/expenses-*.csv)",
+      "Bash(git add:*)",
+      "Bash(git commit -m ':*)",
+      "Bash(git push:*)",
+      "Bash(git remote:*)",
+      "Read(//tmp/**)",
+      "Bash([ ! -f .gitignore ])",
+      "Bash(cp /tmp/gitignore_additions .gitignore)",
+      "Bash(git rm:*)",
+      "Bash(git commit:*)",
+      "Bash(grep -v \"^$\")",
+      "Bash(git filter-branch:*)",
+      "Bash(git reflog:*)",
+      "Bash(git gc:*)",
+      "Bash(pkill -f \"git push\")",
+      "Bash(gh --version)",
+      "Bash(git fetch:*)",
+      "Bash(git rev-list:*)"
+    ]
+  }
+}
