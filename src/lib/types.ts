@@ -95,3 +95,67 @@ export interface FilterState {
   sortField: SortField;
   sortOrder: SortOrder;
 }
+
+// Export Hub Types
+export type TemplateType = 'tax' | 'monthly' | 'category' | 'budget' | 'custom';
+export type CloudService = 'email' | 'google-sheets' | 'google-drive' | 'dropbox' | 'onedrive' | 'slack' | 'zapier';
+export type ExportStatus = 'completed' | 'pending' | 'failed' | 'syncing';
+
+export interface ExportTemplate {
+  id: TemplateType;
+  name: string;
+  description: string;
+  icon: string;
+  format: 'csv' | 'json' | 'excel' | 'pdf';
+  usage: number; // count of times used
+  lastUsed?: string; // ISO timestamp
+}
+
+export interface SharedLink {
+  token: string;
+  createdAt: string;
+  expiresAt?: string;
+  viewCount: number;
+  permissions: 'view' | 'download';
+}
+
+export interface ExportJob {
+  id: string;
+  template: TemplateType;
+  format: 'csv' | 'json' | 'excel' | 'pdf';
+  createdAt: string;
+  completedAt?: string;
+  fileName: string;
+  fileSize: number;
+  status: ExportStatus;
+  fileUrl: string;
+  sharedLink?: SharedLink;
+  cloudDestinations?: CloudService[];
+}
+
+export interface CloudIntegration {
+  id: string;
+  service: CloudService;
+  isConnected: boolean;
+  lastSync?: string;
+  config: {
+    email?: string;
+    folderId?: string;
+    channelId?: string;
+  };
+  createdAt: string;
+}
+
+export interface ScheduledExport {
+  id: string;
+  name: string;
+  template: TemplateType;
+  frequency: 'daily' | 'weekly' | 'monthly';
+  time: string; // HH:MM format
+  destinations: CloudService[];
+  isActive: boolean;
+  nextRun?: string;
+  lastRun?: string;
+  lastStatus?: 'success' | 'failed';
+  retentionDays: number;
+}
